@@ -133,6 +133,13 @@
 <div class="app-elements-wrapper">
   <div class="app-elements-content product-detail-wrapper">
     
+    <div class="search-input-wrapper" style="margin-bottom:18px;">
+  <span class="material-icons-two-tone">search</span>
+  <form action="/" method="GET" onsubmit="return false;">
+    <input type="text" id="search-input" class="search-input" placeholder="Search applications..." autocomplete="off">
+  </form>
+</div>
+
     <div class="product-breadcrumb">
       <a href="/"><span class="material-icons-two-tone" style="font-size:16px;">home</span> Home</a>
       <span>&gt;</span>
@@ -317,5 +324,6 @@ function triggerInstall(name, pName) {
   });
 }
 </script>
+<script src="../js/search.js"></script>
 </body>
 </html>

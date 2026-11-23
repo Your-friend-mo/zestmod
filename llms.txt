@@ -1,0 +1,21 @@
+# Zestmod
+
+> Zestmod is a premier cross-platform mobile application installer and repository providing tweaked apps, games, emulators, tweaks, and utility packages for iOS and Android devices.
+
+## Core Navigation & Discovery
+- [Zestmod Home](https://zestmod.com/): Official app installer directory and search engine.
+- [Zestmod Com](https://zestmod.com/zestmod-com.html): Comprehensive catalog index of featured applications.
+- [Zestmod.com Platform](https://zestmod.com/zestmod-dot-com.html): Complete repository listing.
+- [Zestmods Directory](https://zestmod.com/zestmods.html): Curated modified games and utility packages.
+- [Zestmod.c Installer](https://zestmod.com/zestmod-c.html): Fast mobile installer portal.
+- [About Us](https://zestmod.com/about.html): Overview of the Zestmod platform, mission, and app verification standards.
+- [Contact Support](https://zestmod.com/contact.html): Official support, developer submissions, and customer inquiries.
+- [Privacy Policy](https://zestmod.com/privacy.html): Data protection, user rights, and privacy practices.
+- [Terms of Service](https://zestmod.com/terms.html): Usage conditions, software licensing guidelines, and terms.
+- [Full XML Sitemap](https://zestmod.com/sitemap.xml): Complete URL index of all 335 applications.
+
+## App Categories
+- Games: Over 170 tweaked mobile games and unlock packages.
+- Emulators: High-performance mobile console emulators for iOS and Android.
+- Tweaks: System enhancements, interface modifications, and boosted app versions.
+- Utilities: Device management, file utilities, battery diagnostic tools.

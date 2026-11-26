@@ -22,4 +22,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://zestmod.com/sitemap.xml
+Sitemap: https://zestmod.comee.online/sitemap.xml

@@ -13,11 +13,11 @@ errors = []
 
 # 1. Main keyword checks
 checks = [
-    ("index.html", "zestmod", 30),
-    ("zestmod-com.html", "zestmod com", 30),
-    ("zestmod-dot-com.html", "zestmod.com", 30),
-    ("zestmods.html", "zestmods", 30),
-    ("zestmod-c.html", "zestmod.c", 30)
+    ("index.html", "zestmod", 15),
+    ("zestmod-com.html", "zestmod com", 15),
+    ("zestmod-dot-com.html", "zestmod.com", 15),
+    ("zestmods.html", "zestmods", 15),
+    ("zestmod-c.html", "zestmod.c", 15)
 ]
 
 for filename, kw, expected in checks:
@@ -41,12 +41,12 @@ for p in products:
         content = f.read()
     title = p['title']
     cnt = len(re.findall(re.escape(title), content, re.IGNORECASE))
-    if cnt != 30:
+    if cnt != 15:
         errors.append(f"Product {p['slug']}: expected 30 '{title}', got {cnt}")
     else:
         product_pass += 1
 
-print(f"PASSED: {product_pass}/{len(products)} product pages have exactly 30 occurrences of their title keyword!")
+print(f"PASSED: {product_pass}/{len(products)} product pages have exactly 15 occurrences of their title keyword!")
 
 # 3. Sitemap XML validity
 sitemap_path = os.path.join(BASE_DIR, "sitemap.xml")

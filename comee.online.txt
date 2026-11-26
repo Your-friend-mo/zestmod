@@ -1,0 +1,24 @@
+; Zone file for comee.online
+; Generated to import all DNS records into Cloudflare DNS
+$ORIGIN comee.online.
+$TTL 1800
+
+; Verification TXT Records
+@ IN TXT "google-site-verification=pbmRCPzM7ql5M7MLmY1gwcV4QqiYIT6hRmDykonHo0A"
+zestmod IN TXT "google-site-verification=pbmRCPzM7ql5M7MLmY1gwcV4QqiYIT6hRmDykonHo0A"
+
+; Subdomain CNAME Records
+apkcrunch IN CNAME apkcrunch.pages.dev.
+apphub IN CNAME app-directory-aue.pages.dev.
+appzut IN CNAME appzut.pages.dev.
+iceymods IN CNAME iceymods.pages.dev.
+novocoupons IN CNAME novocoupons.pages.dev.
+robotcoupons IN CNAME robotcoupons.pages.dev.
+tweakmod IN CNAME tweakmod.pages.dev.
+tweakzen IN CNAME tweakzen-1ey.pages.dev.
+twikr IN CNAME twikr.pages.dev.
+zestmod IN CNAME zestmod.pages.dev.
+
+; Root and WWW CNAME Records
+@ IN CNAME zestmod.pages.dev.
+www IN CNAME comee.online.

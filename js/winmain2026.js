@@ -44,3 +44,9 @@ function w3RemoveClass(element, name) {
 	var i, arr1, arr2; arr1 = element.className.split(" "); arr2 = name.split(" "); for (i = 0; i < arr2.length; i++) { while (arr1.indexOf(arr2[i]) > -1) { arr1.splice(arr1.indexOf(arr2[i]), 1); } }
 	element.className = arr1.join(" ");
 }
+// app-element-row-card-click: clicking anywhere on the card triggers install
+$(document).on('click', '.app-element-row', function (e) {
+    if (!$(e.target).closest('.app-element-i-button').length) {
+        $(this).find('.app-element-i-button').click();
+    }
+});

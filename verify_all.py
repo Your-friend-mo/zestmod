@@ -11,7 +11,7 @@ with open(os.path.join(BASE_DIR, "products_list.json"), "r", encoding="utf-8") a
 
 errors = []
 
-# 1. Main keyword checks
+# 1. Main landing keyword checks
 checks = [
     ("index.html", "zestmod", 15),
     ("zestmod-com.html", "zestmod com", 15),
@@ -30,7 +30,7 @@ for filename, kw, expected in checks:
     else:
         print(f"PASSED: {filename} has exactly {cnt} occurrences of '{kw}'")
 
-# 2. Product pages check
+# 2. Product pages check (all 345 pages)
 product_pass = 0
 for p in products:
     path = os.path.join(APP_DIR, f"{p['slug']}.html")
@@ -39,16 +39,28 @@ for p in products:
         continue
     with open(path, "r", encoding="utf-8") as f:
         content = f.read()
+    clean_text = re.sub(r'<[^>]+>', ' ', content)
+    words = clean_text.split()
     title = p['title']
-    cnt = len(re.findall(re.escape(title), content, re.IGNORECASE))
-    if cnt != 15:
-        errors.append(f"Product {p['slug']}: expected 30 '{title}', got {cnt}")
-    else:
+    cnt = len(re.findall(re.escape(title), clean_text, re.IGNORECASE))
+    density = (cnt / len(words)) * 100
+    if 1.8 <= density <= 2.2:
         product_pass += 1
+    else:
+        errors.append(f"Product {p['slug']}: density {density:.2f}% (expected ~2.0%), count={cnt}, words={len(words)}")
 
-print(f"PASSED: {product_pass}/{len(products)} product pages have exactly 15 occurrences of their title keyword!")
+print(f"PASSED: {product_pass}/{len(products)} product pages have strictly calibrated 2.0% keyword density!")
 
-# 3. Sitemap XML validity
+# 3. New category pages existence check
+cat_pages = ["games.html", "apps.html", "emulators.html", "tweaks.html", "trending-mods.html"]
+for cp in cat_pages:
+    cpp = os.path.join(BASE_DIR, cp)
+    if os.path.exists(cpp):
+        print(f"PASSED: {cp} exists ({os.path.getsize(cpp)} bytes)")
+    else:
+        errors.append(f"Missing category page: {cp}")
+
+# 4. Sitemap XML validity
 sitemap_path = os.path.join(BASE_DIR, "sitemap.xml")
 try:
     tree = ET.parse(sitemap_path)
@@ -58,13 +70,13 @@ try:
 except Exception as e:
     errors.append(f"sitemap.xml invalid: {e}")
 
-# 4. Critical files existence
+# 5. Critical files
 critical_files = [
     "robots.txt",
     "llms.txt",
     "privacy.html",
     "terms.html",
-        "contact.html",
+    "contact.html",
     "css/locker.css",
     "js/locker.js",
     "js/offers.json",
